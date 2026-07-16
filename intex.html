@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Vanni ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff758c,#ff7eb3,#7b2ff7);
+background-size:400% 400%;
+animation:bg 10s ease infinite;
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.container{
+width:90%;
+max-width:700px;
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(15px);
+padding:40px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 20px 60px rgba(0,0,0,.25);
+z-index:10;
+}
+
+h1{
+font-size:55px;
+margin-bottom:10px;
+}
+
+h2{
+font-weight:300;
+margin-bottom:30px;
+}
+
+button{
+padding:16px 35px;
+border:none;
+border-radius:50px;
+background:white;
+color:#ff4d6d;
+font-size:18px;
+cursor:pointer;
+font-weight:600;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+#letter{
+display:none;
+margin-top:35px;
+text-align:left;
+line-height:1.8;
+font-size:18px;
+animation:fade 1s ease;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.balloon{
+position:absolute;
+bottom:-120px;
+width:50px;
+height:70px;
+border-radius:50%;
+animation:float linear forwards;
+}
+
+.balloon::after{
+content:"";
+position:absolute;
+width:2px;
+height:55px;
+background:white;
+left:50%;
+top:70px;
+}
+
+@keyframes float{
+to{
+transform:translateY(-120vh);
+}
+}
+
+.confetti{
+position:absolute;
+width:10px;
+height:10px;
+animation:fall 4s linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(120vh) rotate(720deg);
+opacity:0;
+}
+}
+
+.footer{
+margin-top:30px;
+font-size:13px;
+opacity:.7;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎂 Happy Birthday 🎉</h1>
+
+<h2>Dear Vanni ❤️</h2>
+
+<button onclick="openGift()">
+🎁 Open Your Surprise
+</button>
+
+<div id="letter">
+
+<p>
+Happy Birthday, Vanni. 🌸
+</p>
+
+<p>
+I don't know if you'll ever realize how special you are, but I hope today reminds you how much happiness you bring to the people around you.
+</p>
+
+<p>
+Some people walk into our lives quietly, yet somehow they leave a mark without even trying. You're one of those people.
+</p>
+
+<p>
+I genuinely hope every dream you're working towards comes true. You deserve countless smiles, endless laughter, and all the beautiful things life has to offer.
+</p>
+
+<p>
+Maybe not every feeling needs to be spoken out loud. Sometimes it's enough to simply wish the very best for someone and be grateful that they exist.
+</p>
+
+<p>
+So today, just smile a little more, laugh a little louder, and enjoy every moment because it's your day.
+</p>
+
+<p>
+Happy Birthday once again, Vanni. ❤️✨
+</p>
+
+</div>
+
+<div class="footer">
+Made with good wishes ✨
+</div>
+
+</div>
+
+<script>
+
+function openGift(){
+
+document.getElementById("letter").style.display="block";
+
+for(let i=0;i<180;i++){
+
+let c=document.createElement("div");
+
+c.className="confetti";
+
+c.style.left=Math.random()*100+"vw";
+c.style.top="-20px";
+c.style.background="hsl("+Math.random()*360+",100%,50%)";
+c.style.animationDuration=(Math.random()*3+2)+"s";
+
+document.body.appendChild(c);
+
+setTimeout(()=>c.remove(),5000);
+
+}
+
+}
+
+function balloon(){
+
+let b=document.createElement("div");
+
+b.className="balloon";
+
+b.style.left=Math.random()*100+"vw";
+b.style.background="hsl("+Math.random()*360+",80%,65%)";
+b.style.animationDuration=(Math.random()*6+6)+"s";
+
+document.body.appendChild(b);
+
+setTimeout(()=>b.remove(),12000);
+
+}
+
+setInterval(balloon,700);
+
+</script>
+
+</body>
+</html>
